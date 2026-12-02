@@ -8,7 +8,12 @@ GLYPHS={"'": 'M702 1493V938H528V1493Z', '.': 'M489 305H741V0H489Z', ':': 'M489 1
 def fetch(path):
     headers={'Accept':'application/vnd.github+json','User-Agent':'profile-fastfetch'}
     if os.getenv('GITHUB_TOKEN'): headers['Authorization']='Bearer '+os.environ['GITHUB_TOKEN']
-    with urllib.request.urlopen('https://api.github.com'+path,headers=headers,timeout=30) as r: return json.load(r)
+    request = urllib.request.Request(
+    'https://api.github.com' + path,
+    headers=headers
+)
+with urllib.request.urlopen(request, timeout=30) as r:
+    return json.load(r)
 def generate(stats):
     age='20 years' if os.getenv('PREVIEW')=='1' else 'Not set'
     if BIRTHDAY:
@@ -45,6 +50,7 @@ def generate(stats):
     txt(24,625,'cvag06@cachyos:~$','#7ee787')
     out.append('<rect x="205" y="611" width="9" height="17" fill="#c9d1d9"><animate attributeName="opacity" values="1;0" dur="1s" calcMode="discrete" repeatCount="indefinite"/></rect></g>')
     out.append('</g></svg>'); Path(__file__).with_name('fastfetch.svg').write_text('\n'.join(out),encoding='utf-8')
+
 def contribution_stats(repos):
     commits = added = deleted = 0
     lines_available = True
